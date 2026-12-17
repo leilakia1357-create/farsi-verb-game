@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نجات سرزمین فعل | بازی آموزشی</title>
+<meta name="claude:search" content="A Persian educational adventure game for 7th graders about verbs (فعل). Players pass eight stations with lessons and quizzes on tense, person, number and verb stems, earning points and coins. Glass-style translucent look with animated scenes, custom icons and confetti. Similar to a gamified grammar quiz.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+:root{--ink:#193452;--blue:#168ac7;--gold:#ffcf42;--green:#19b879}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(150deg,#071d40,#155c8a,#55b5d5);color:white;min-height:100vh;text-align:center}
+header{padding:18px 10px 5px}h1{margin:5px;color:#ffe36a;font-size:clamp(25px,5vw,43px);text-shadow:0 4px #99531a,0 8px 15px #00142b}
+.sub{color:#e2f5ff;font-size:13px}.wrap{max-width:980px;margin:12px auto;padding:10px}
+.card{background:white;color:var(--ink);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 9px 0 #092c51,0 15px 25px #00182b66}
+button,input{font-family:inherit}button{border:0;border-radius:14px;padding:11px 17px;font-size:14px;font-weight:900;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}button:disabled{opacity:.55;cursor:default;transform:none}
+.primary{background:linear-gradient(135deg,#ffdc57,#ff962e);color:#653400;box-shadow:0 5px #b85b19}
+.secondary{background:#e8f4ff;color:#18527e}.danger{background:#ffe3e5;color:#a52e3d}
+input{border:2px solid #c6d9e8;border-radius:12px;padding:11px;width:min(100%,330px);font-size:15px;text-align:center}
+.scene{height:250px;position:relative;overflow:hidden;border:4px solid white;border-radius:23px;box-shadow:0 10px 25px #001b3c88;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:background .5s}
+.sky{background:linear-gradient(#69c9f4,#d7f6ff 67%,#f7ffff 68%)}.snow{background:linear-gradient(#52b6eb,#dff7ff 60%,#a7d8f3)}.field{background:linear-gradient(#83d4ee 0 42%,#37ad54 43% 100%)}.cave{background:linear-gradient(#283f65,#667d9e 60%,#273c58)}.castle{background:linear-gradient(#68c5ef,#b8eaff 55%,#64b96b)}
+.mountain{position:absolute;bottom:40px;font-size:110px;filter:drop-shadow(0 10px 5px #234);animation:float 3s infinite ease-in-out}
+.ground{position:absolute;bottom:-5px;width:120%;height:65px;background:#fff;border-radius:50% 50% 0 0}.scene.field .ground{background:#178844}
+.cloud{position:absolute;top:15px;left:-80px;font-size:44px;animation:cloud 15s linear infinite}
+@keyframes cloud{to{left:110%}}@keyframes float{50%{transform:translateY(-10px)}}
+.hero{z-index:2;font-size:65px;filter:drop-shadow(0 9px 4px #234);animation:hero 1s infinite alternate}
+@keyframes hero{to{transform:translateY(-12px) rotate(5deg)}}
+.path{position:absolute;bottom:25px;left:-20%;width:140%;height:17px;border-radius:50%;background:#f7d77d;transform:rotate(-8deg)}
+.scene.field .path{background:white;height:4px}
+#actionText{z-index:3;font-size:14px;font-weight:900;color:#173d61;background:#ffffffdf;border-radius:15px;padding:6px 15px}
+.stats{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;font-weight:900;color:#164a75}
+.pill{background:#e9f4ff;border-radius:20px;padding:8px 13px}.progress{height:13px;background:#dce7f1;border-radius:20px;overflow:hidden;margin:13px 0}#bar{height:100%;width:0;background:linear-gradient(90deg,#00bd91,#c1df32);transition:.5s}
+.stageMap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}.dot{background:#e8f0f8;color:#55718a;padding:8px 11px;border-radius:12px;font-size:12px}.dot.done{background:#baf3d1;color:#087847}.dot.active{background:#ffe5a0;color:#754500;outline:2px solid #ffbd3e}
+.lessonTitle{color:#087ca9;font-size:23px}.lessonText{line-height:2;text-align:right;font-size:16px}.rule{background:#fff4c9;border-right:5px solid #f1b62e;padding:12px;border-radius:10px;margin:12px 0;font-weight:800}.example{background:#eaf6ff;border-radius:12px;padding:12px;text-align:right;line-height:2;margin:8px 0}
+.question{font-size:21px;font-weight:900;line-height:1.9;margin:17px 0}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.option{background:#edf6ff;color:#17446d;border:2px solid #c3dff5;box-shadow:0 4px #a8c9e2;min-height:58px}.option.correct{background:#b8f5ce;border-color:#1aaa65}.option.wrong{background:#ffd7dc;border-color:#e05b69}
+.feedback{min-height:55px;line-height:1.8;font-weight:900;margin:13px 0}.hidden{display:none!important}.bigEmoji{font-size:68px;margin:10px}.reward{display:inline-block;background:#fff0b5;color:#795000;border-radius:30px;padding:8px 16px;margin:5px;font-weight:900}
+.report{text-align:right;line-height:2}.reportRow{padding:10px;border-bottom:1px solid #dce8f1}.good{color:#098752}.bad{color:#cf4c59}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{border:1px solid #d5e2ed;padding:8px;text-align:center}th{background:#eaf4fb}
+.toolbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.muted{color:#60758a;font-size:13px;line-height:1.8}
+footer{padding:20px;color:#e8f6ff;font-size:13px}
+@media(max-width:550px){.options{grid-template-columns:1fr}.scene{height:215px}.card{padding:13px}.question{font-size:18px}table{font-size:11px}th,td{padding:5px}}
+@media print{body{background:white;color:black}.scene,header,footer,.toolbar button{display:none!important}.card{box-shadow:none;border:1px solid #aaa}.hidden{display:none!important}}
+</style>
+
+<style>
+/* ===== Pro glass theme ===== */
+:root{--edge:rgba(255,255,255,.32)}
+html{background:#06183a}
+body{background:linear-gradient(160deg,#061a3d,#0d4a7a 50%,#1c8fb8) fixed;overflow-x:hidden;position:relative}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora b{position:absolute;border-radius:50%;filter:blur(80px);animation:drift 20s ease-in-out infinite alternate}
+.aurora b:nth-child(1){width:420px;height:420px;background:#ffcf42;top:-120px;right:-100px;opacity:.35}
+.aurora b:nth-child(2){width:480px;height:480px;background:#19d6b8;bottom:-160px;left:-120px;opacity:.4;animation-duration:24s}
+.aurora b:nth-child(3){width:360px;height:360px;background:#7a5cff;top:38%;left:35%;opacity:.28;animation-duration:28s}
+@keyframes drift{to{transform:translate(70px,-60px) scale(1.18)}}
+.aurora i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);animation:rise var(--d) linear infinite}
+@keyframes rise{to{transform:translate(var(--x),-120vh)}}
+header{padding:28px 10px 8px;animation:down .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes down{from{opacity:0;transform:translateY(-26px)}}
+h1{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,#fff6bf,#ffcf42,#ff9f43,#ffcf42,#fff6bf);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 14px rgba(255,170,40,.45));animation:shineText 6s linear infinite}
+@keyframes shineText{to{background-position:-250% 0}}
+h1 .ic{width:1em;height:1em;animation:bob 2.6s ease-in-out infinite}
+.sub{display:inline-block;padding:6px 18px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.card{position:relative;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));color:#fff;border:1px solid var(--edge);border-radius:28px;box-shadow:0 18px 50px rgba(0,15,45,.4),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both;text-shadow:0 1px 2px rgba(0,20,50,.3)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.12) 48%,transparent 60%);background-size:250% 100%;animation:sheen 8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(6px)}}
+.enter{animation:enter .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98);filter:blur(5px)}}
+.lessonTitle{color:#ffe36a;font-size:25px}.muted{color:#d6ecfa}.stats{color:#fff}
+.lessonText{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px 18px}
+.question{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:16px}
+.rule{background:rgba(255,207,66,.18);border:1px solid rgba(255,207,66,.45);border-right:5px solid #ffcf42;color:#fff3c4}
+.example{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
+.pill,.dot,.rule,.example,.option,.reward,input,.secondary,.primary,.progress,#actionText{-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}
+.pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.bump{display:inline-block;animation:bump .5s}
+@keyframes bump{40%{transform:scale(1.55);color:#ffe36a}}
+.progress{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);height:14px}
+#bar{background:linear-gradient(90deg,#00e0a8,#c1ee3a,#00e0a8);background-size:200% 100%;animation:barMove 3s linear infinite;box-shadow:0 0 14px #00e0a8aa;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes barMove{to{background-position:-200% 0}}
+.dot{background:rgba(255,255,255,.12);color:#d9efff;border:1px solid rgba(255,255,255,.25);display:inline-flex;align-items:center;gap:5px}
+.dot.done{background:rgba(25,184,121,.3);color:#c8ffe3}
+.dot.active{background:rgba(255,207,66,.28);color:#fff2b8;outline:2px solid rgba(255,207,66,.7);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,207,66,0);transform:scale(1.07)}}
+button{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s}
+button::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s;pointer-events:none}
+button:hover:not(:disabled)::after{left:140%}
+button:hover:not(:disabled){transform:translateY(-3px)}button:active:not(:disabled){transform:scale(.96)}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(3.5);opacity:0}}
+.primary{background:linear-gradient(135deg,rgba(255,220,87,.55),rgba(255,150,46,.45));color:#fff;border:1px solid rgba(255,230,150,.7);box-shadow:0 6px 18px rgba(255,150,46,.25),inset 0 1px 0 rgba(255,255,255,.5);text-shadow:0 1px 2px #5b300088;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 8px 30px rgba(255,170,60,.6),inset 0 1px 0 rgba(255,255,255,.5)}}
+.secondary{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+input{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);transition:box-shadow .3s,border-color .3s}input:focus{outline:0;border-color:#ffe36a;box-shadow:0 0 0 4px rgba(255,227,106,.25)}input::placeholder{color:#cfe6f5}
+.option{display:flex;align-items:center;justify-content:flex-start;gap:10px;text-align:right;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none;animation:optIn .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes optIn{from{opacity:0;transform:translateX(24px) scale(.96)}}
+.option .num{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;flex:none;font-size:13px}
+.option:hover:not(:disabled){background:rgba(255,255,255,.24);box-shadow:0 10px 26px rgba(0,20,50,.3)}
+.option:disabled{opacity:1}.option:disabled:not(.correct):not(.wrong){opacity:.5}
+.option.correct{background:rgba(25,184,121,.4);border-color:#5dffb2;animation:ok .7s}
+.option.wrong{background:rgba(224,91,105,.42);border-color:#ff8c98;animation:shake .5s}
+@keyframes ok{40%{transform:scale(1.06);box-shadow:0 0 28px #5dffb2aa}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.feedback:not(:empty){animation:enter .45s both}
+.reward{background:rgba(255,240,181,.18);color:#fff0b5;border:1px solid rgba(255,240,181,.45);display:inline-flex;align-items:center;gap:6px}
+.reportRow{border-bottom:1px solid rgba(255,255,255,.2)}.good{color:#7dffbd}.bad{color:#ffa3ac}
+.scene{border:1px solid rgba(255,255,255,.45);box-shadow:0 10px 30px rgba(0,27,60,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+.scene.shake{animation:shake .45s}
+.sky{background:linear-gradient(rgba(105,201,244,.4),rgba(215,246,255,.2) 67%,rgba(255,255,255,.3) 68%)}
+.snow{background:linear-gradient(rgba(82,182,235,.4),rgba(223,247,255,.25) 60%,rgba(167,216,243,.35))}
+.field{background:linear-gradient(rgba(131,212,238,.35) 0 42%,rgba(55,173,84,.45) 43% 100%)}
+.cave{background:linear-gradient(rgba(40,63,101,.6),rgba(102,125,158,.4) 60%,rgba(39,60,88,.6))}
+.castle{background:linear-gradient(rgba(104,197,239,.4),rgba(184,234,255,.25) 55%,rgba(100,185,107,.4))}
+.ground{background:rgba(255,255,255,.4)}.scene.field .ground{background:rgba(23,136,68,.55)}.path{background:rgba(247,215,125,.6)}
+#actionText{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.fx{position:absolute;top:-10px;z-index:1;pointer-events:none}
+.flake{width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.85;animation:fall var(--d) linear infinite}
+@keyframes fall{to{transform:translate(var(--x),290px)}}
+.mote{top:auto;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(#fff,#ffe9a0 60%,transparent);animation:floatUp var(--d) ease-in infinite}
+@keyframes floatUp{to{transform:translate(var(--x),-290px);opacity:0}}
+.ic{width:1.2em;height:1.2em;vertical-align:-.22em;display:inline-block;flex:none;filter:drop-shadow(0 2px 3px rgba(0,20,50,.35))}
+.ic.gold{--mc:#ffd54a}.ic.silver{--mc:#cfd8e3}.ic.bronze{--mc:#d9925b}
+.mountain{display:flex;gap:6px;font-size:0}.mountain .ic{width:105px;height:105px}.hero .ic{width:68px;height:68px}.cloud .ic{width:54px;height:54px}
+.bigEmoji .ic{width:64px;height:64px;margin:4px;animation:bob 2.4s ease-in-out infinite}.bigEmoji .ic:nth-child(2){animation-delay:.3s}.bigEmoji .ic:nth-child(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.cf{position:fixed;width:9px;height:14px;border-radius:2px;background:var(--c);z-index:99;pointer-events:none;animation:cf 1.7s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes cf{40%{transform:translate(calc(var(--dx)*.7),var(--up)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+footer{padding:26px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff;color:#000}.aurora,.fx{display:none}*{animation:none!important}.card{background:#fff;color:#000;border:1px solid #aaa;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none}.good{color:#087847}.bad{color:#a52e3d}.reward{color:#000;background:#fff}}
+</style>
+</head>
+<body>
+<header><h1><i data-ic="trophy"></i> نجات سرزمین فعل <i data-ic="trophy"></i></h1><div class="sub">ماجراجویی آموزشی و ورزشی پایه هفتم</div></header>
+<div class="wrap">
+<div class="scene sky" id="scene"><div class="cloud"><i data-ic="cloud"></i></div><div class="cloud" style="top:70px;animation-duration:24s;animation-delay:-9s;opacity:.7"><i data-ic="cloud"></i></div><div class="cloud" style="top:35px;animation-duration:34s;animation-delay:-20s;opacity:.5"><i data-ic="cloud"></i></div><div class="mountain" id="mountain"></div><div class="path"></div><div class="hero" id="hero"></div><div id="actionText">قهرمانان، آماده مأموریت باشید!</div><div class="ground"></div></div>
+<div class="card">
+<div class="stats"><div class="pill"><i data-ic="star"></i> امتیاز: <span id="score">۰</span></div><div class="pill"><i data-ic="coin"></i> سکه: <span id="coins">۰</span></div><div class="pill"><i data-ic="flag"></i> ایستگاه: <span id="stageNo">۰</span> از ۸</div></div>
+<div class="progress"><div id="bar"></div></div><div class="stageMap" id="map"></div>
+<div id="welcome"><div class="bigEmoji"><i data-ic="climb"></i><i data-ic="ski"></i><i data-ic="ball"></i></div><h2>سلام قهرمان کوچک!</h2><p>برای نجات سرزمین فعل، هشت ایستگاه را پشت سر بگذار.</p><p>نام و نام خانوادگی‌ات را بنویس:</p><input id="studentName" maxlength="50" placeholder="نام و نام خانوادگی"><br><br><button class="primary" onclick="begin()"><i data-ic="rocket"></i> ورود به سرزمین فعل</button><div class="muted" id="nameErr" style="color:#ffe36a;font-weight:800;min-height:24px"></div><div class="muted">پس از پایان بازی، نتیجه‌ات را به صورت فایل برای آموزگارت ذخیره کن.</div></div>
+<div id="lesson" class="hidden"><div class="reward" id="lessonBadge"><i data-ic="book"></i> کلاس آموزشی</div><h2 class="lessonTitle" id="lessonTitle"></h2><div class="lessonText" id="lessonText"></div><div class="rule" id="lessonRule"></div><div class="example" id="lessonExample"></div><button class="primary" onclick="startStage()">متوجه شدم؛ شروع مأموریت! <i data-ic="rocket"></i></button></div>
+<div id="quiz" class="hidden"><div class="reward" id="mission"></div><div class="question" id="question"></div><div class="options" id="options"></div><div class="feedback" id="feedback"></div><button class="primary hidden" id="next" onclick="advance()">ادامه مأموریت <i data-ic="arrow"></i></button></div>
+<div id="stageEnd" class="hidden"><div class="bigEmoji" id="stageEmoji"></div><h2 id="stageEndTitle">آفرین قهرمان!</h2><p id="stageEndText"></p><button class="primary" onclick="nextStage()">رفتن به ایستگاه بعدی <i data-ic="rocket"></i></button></div>
+<div id="finish" class="hidden"><div class="bigEmoji"><i data-ic="trophy"></i><i data-ic="crown"></i><i data-ic="trophy"></i></div><h2>سرزمین فعل نجات پیدا کرد!</h2><h3 id="winner"></h3><div class="reward" id="totalScore"></div><div class="reward" id="rank"></div><div class="report" id="report"></div><div class="toolbar"><button class="primary" onclick="restart()"><i data-ic="restart"></i> بازی دوباره</button></div></div>
+</div>
+</div>
+<footer><div><i data-ic="spark"></i> طراحی آموزشی: خانم لیلا کیاشمشکی <i data-ic="spark"></i></div><div style="margin-top:6px"><i data-ic="spark"></i> دیزاین: کومار <i data-ic="spark"></i></div></footer>
+<script>
+const stages=[
+{name:"۱. دروازه سرزمین فعل",icon:"climb",scene:"sky",land:"mountain",title:"فعل چیست؟",lesson:"فعل کلمه‌ای است که انجام کاری یا روی دادن حالتی را نشان می‌دهد. فعل معمولاً نشان می‌دهد چه کاری انجام شده یا چه حالتی وجود دارد.",rule:"نکته طلایی: برای پیدا کردن فعل از خودت بپرس: چه کاری انجام می‌شود؟ چه اتفاقی افتاده است؟",example:"علی می‌دود. ← می‌دود فعل است.<br>هوا سرد شد. ← شد فعل است.",questions:[
+["کدام گزینه فعل است؟",["کتاب","می‌خندد","زیبا","مدرسه"],1,"«می‌خندد» انجام یک کار را نشان می‌دهد."],
+["در جمله «مریم آواز خواند» فعل کدام است؟",["مریم","آواز","خواند","زیبا"],2,"خواند، فعل جمله است."],
+["کدام جمله فعل دارد؟",["گل زیبا","دانش‌آموز باهوش","پرنده پرید","کتاب بزرگ"],2,"پرنده پرید؛ «پرید» فعل است."],
+["در جمله «هوا روشن است» فعل کدام است؟",["هوا","روشن","است","هیچ‌کدام"],2,"«است» فعل اسنادی است و حالت را نشان می‌دهد."]]},
+{name:"۲. شکارچی فعل",icon:"climb",scene:"sky",land:"hills",title:"چگونه فعل را در جمله پیدا کنیم؟",lesson:"هر جمله معمولاً یک فعل دارد. برای پیدا کردن فعل، جمله را با دقت بخوان و ببین چه کاری انجام شده یا چه حالتی بیان شده است. گاهی فعل از چند بخش ساخته می‌شود.",rule:"نکته طلایی: فعل را با نام شخص یا نام یک چیز اشتباه نگیر!",example:"کودکان در حیاط بازی کردند.<br>چه کردند؟ بازی کردند ← فعل",questions:[
+["در جمله «بچه‌ها به مدرسه رفتند» فعل چیست؟",["بچه‌ها","مدرسه","به","رفتند"],3,"پرسش چه کردند؟ پاسخ: رفتند."],
+["در جمله «مادر غذا پخت» فعل کدام است؟",["مادر","غذا","پخت","خوشمزه"],2,"پخت، کار انجام‌شده را نشان می‌دهد."],
+["در جمله «ما کتاب می‌خوانیم» فعل چیست؟",["ما","کتاب","می‌خوانیم","خواندن"],2,"می‌خوانیم فعل جمله است."],
+["در جمله «من به خانه خواهم رفت» فعل کدام است؟",["من","خانه","خواهم رفت","به"],2,"«خواهم رفت» فعل آینده و دو بخشی است."]]},
+{name:"۳. اسکی در زمان گذشته",icon:"ski",scene:"snow",land:"snow ski",title:"فعل گذشته",lesson:"وقتی کاری پیش از زمان سخن گفتن انجام شده باشد، فعل گذشته است. مانند: رفتم، دیدی، نوشتند و بازی کرد.",rule:"نکته طلایی: اگر بتوانی پیش از فعل عبارت «دیروز» بگذاری و جمله درست باشد، احتمالاً با فعل گذشته روبه‌رو هستی.",example:"دیروز علی فوتبال بازی کرد.<br>هفته پیش باران بارید.",questions:[
+["کدام فعل گذشته است؟",["می‌روم","خواهم رفت","رفتم","می‌خوانم"],2,"رفتم یعنی کار در گذشته انجام شده است."],
+["در جمله «دیروز باران بارید» فعل چیست؟",["دیروز","باران","بارید","هوا"],2,"بارید فعل گذشته است."],
+["کدام جمله زمان گذشته دارد؟",["من درس می‌خوانم","او خواهد آمد","ما بازی کردیم","تو می‌روی"],2,"کردیم نشان‌دهنده گذشته است."],
+["در جمله «آن‌ها دویدند» زمان فعل چیست؟",["حال","گذشته","آینده","امر"],1,"دویدند، گذشته است."]]},
+{name:"۴. مسیر برفی زمان حال",icon:"ski",scene:"snow",land:"ski snow",title:"فعل حال",lesson:"وقتی کاری در زمان حال انجام می‌شود یا به طور معمول انجام می‌گیرد، از فعل حال استفاده می‌کنیم.",rule:"نکته طلایی: می‌روم، می‌خوانی، می‌نویسند و دارم می‌دوم، نمونه‌هایی از فعل حال‌اند.",example:"اکنون من درس می‌خوانم.<br>هر روز ورزش می‌کنیم.",questions:[
+["کدام فعل زمان حال دارد؟",["دیدم","می‌نویسم","خواهم دید","رفته بودم"],1,"می‌نویسم، فعل حال است."],
+["در جمله «سارا آواز می‌خواند» فعل چیست؟",["سارا","آواز","می‌خواند","خواندن"],2,"می‌خواند در این جمله فعل حال است."],
+["کدام جمله زمان حال دارد؟",["دیروز آمدم","فردا می‌روم","اکنون می‌نویسم","پارسال دیدم"],2,"اکنون می‌نویسم، زمان حال را نشان می‌دهد."],
+["فعل «می‌دویم» برای چه زمانی است؟",["گذشته","حال","آینده","امر"],1,"می‌دویم، زمان حال است."]]},
+{name:"۵. پرواز به آینده",icon:"rocket",scene:"castle",land:"castle",title:"فعل آینده",lesson:"اگر کاری قرار است بعداً انجام شود، از فعل آینده استفاده می‌کنیم. فعل آینده در فارسی با شکل مناسب فعل «خواستن» و بن ماضی فعل اصلی ساخته می‌شود.",rule:"نکته طلایی: خواهم رفت، خواهی دید، خواهد نوشت، خواهیم خواند.",example:"فردا به سفر خواهم رفت.<br>آن‌ها مسابقه را خواهند برد.",questions:[
+["کدام فعل آینده است؟",["رفتم","می‌روم","خواهم رفت","رفته‌ام"],2,"خواهم رفت فعل آینده است."],
+["جای خالی را کامل کن: فردا ما به پارک ...",["رفتیم","می‌رویم دیروز","خواهیم رفت","رفته‌ایم"],2,"خواهیم رفت، آینده را نشان می‌دهد."],
+["فعل «خواهد نوشت» چه زمانی دارد؟",["گذشته","حال","آینده","امر"],2,"خواهد نوشت، فعل آینده است."],
+["کدام جمله درباره آینده است؟",["دیروز بارید","اکنون می‌خندم","هفته بعد سفر خواهیم کرد","او آمد"],2,"هفته بعد، زمان آینده را مشخص می‌کند."]]},
+{name:"۶. تیم قهرمانان شخص و شمار",icon:"ball",scene:"field",land:"ball flag",title:"شخص و شمار فعل",lesson:"فعل با توجه به کسی که کار را انجام می‌دهد، تغییر می‌کند. سه شخص داریم: اول شخص، دوم شخص و سوم شخص. هر شخص می‌تواند مفرد یا جمع باشد.",rule:"اول شخص: من/ما؛ دوم شخص: تو/شما؛ سوم شخص: او/آن‌ها. هر کدام می‌توانند مفرد یا جمع باشند.",example:"من می‌نویسم ← اول شخص مفرد<br>شما می‌نویسید ← دوم شخص جمع<br>آن‌ها می‌نویسند ← سوم شخص جمع",questions:[
+["فعل «می‌خوانم» برای کدام شخص است؟",["اول شخص مفرد","دوم شخص مفرد","سوم شخص مفرد","اول شخص جمع"],0,"می‌خوانم یعنی من می‌خوانم."],
+["فعل «می‌روید» برای کدام شخص است؟",["اول شخص مفرد","دوم شخص جمع","سوم شخص جمع","اول شخص جمع"],1,"می‌روید یعنی شما می‌روید."],
+["در جمله «آن‌ها بازی کردند» شخص و شمار چیست؟",["اول شخص مفرد","دوم شخص جمع","سوم شخص جمع","سوم شخص مفرد"],2,"آن‌ها سوم شخص جمع هستند."],
+["کدام فعل برای اول شخص جمع است؟",["می‌نویسم","می‌نویسی","می‌نویسیم","می‌نویسند"],2,"می‌نویسیم یعنی ما می‌نویسیم."]]},
+{name:"۷. غار گنج مصدر و بن فعل",icon:"gem",scene:"cave",land:"gem key",title:"مصدر، بن ماضی و بن مضارع",lesson:"مصدر نام اصلی فعل است و معمولاً به «ن» ختم می‌شود؛ مانند رفتن و دیدن. برای ساختن بن ماضی، «ن» را از مصدر حذف می‌کنیم. بن مضارع را نیز باید یاد بگیریم.",rule:"رفتن ← بن ماضی: رفت ← بن مضارع: رو<br>نوشتن ← بن ماضی: نوشت ← بن مضارع: نویس<br>دیدن ← بن ماضی: دید ← بن مضارع: بین",example:"مصدر: خوردن<br>بن ماضی: خورد<br>بن مضارع: خور",questions:[
+["کدام گزینه مصدر است؟",["رفت","می‌روم","رفتن","رفته"],2,"رفتن، مصدر است."],
+["بن ماضی «نوشتن» چیست؟",["نویس","نوشت","نوشته","نوشتن"],1,"با حذف ن از نوشتن، نوشت به دست می‌آید."],
+["بن مضارع «دیدن» چیست؟",["دید","بین","دیده","دیدن"],1,"بن مضارع دیدن، بین است."],
+["بن ماضی و بن مضارع «خوردن» به ترتیب کدام‌اند؟",["خور و خورد","خورد و خور","خوردن و خور","خورده و خورد"],1,"خورد، بن ماضی و خور، بن مضارع است."]]},
+{name:"۸. فینال بزرگ فوتبال",icon:"trophy",scene:"field",land:"flag ball",title:"قهرمان ترکیب آموخته‌ها",lesson:"حالا همه چیزهایی را که یاد گرفته‌ای کنار هم می‌گذاریم. باید فعل را در جمله پیدا کنی، زمان آن را تشخیص بدهی و درباره شخص، شمار و بن فعل فکر کنی.",rule:"نکته طلایی: ابتدا فعل را پیدا کن؛ سپس درباره زمان، شخص و ساخت آن تصمیم بگیر.",example:"ما فردا مسابقه را خواهیم برد.<br>فعل: خواهیم برد<br>زمان: آینده<br>شخص و شمار: اول شخص جمع",questions:[
+["در جمله «پرندگان آواز می‌خوانند» فعل کدام است؟",["پرندگان","آواز","می‌خوانند","خواندن"],2,"می‌خوانند، فعل حال است."],
+["در جمله «من دیروز نامه نوشتم» زمان و شخص فعل چیست؟",["حال، اول شخص","گذشته، اول شخص مفرد","آینده، دوم شخص","گذشته، سوم شخص"],1,"نوشتم گذشته و اول شخص مفرد است."],
+["بن مضارع «رفتن» چیست؟",["رفت","رو","رفته","رفتن"],1,"بن مضارع رفتن، رو است."],
+["کدام جمله هم فعل آینده و هم شخص اول جمع دارد؟",["من خواهم آمد","آن‌ها خواهند آمد","ما خواهیم آمد","تو خواهی آمد"],2,"ما خواهیم آمد: آینده و اول شخص جمع است."]]}
+];
+
+const extra=[
+[["کدام کلمه نشان‌دهنده انجام کار نیست؟",["نوشت","دوید","درخت","خورد"],2,"«درخت» اسم است و کاری را نشان نمی‌دهد."],["در جمله «گل‌ها شکفتند» فعل کدام است؟",["گل‌ها","شکفتند","جمله","باغ"],1,"شکفتند، رخ دادن یک کار یا حالت را نشان می‌دهد."]],
+[["در جمله «دانش‌آموزان در کلاس می‌خوانند» فعل کدام است؟",["دانش‌آموزان","کلاس","در","می‌خوانند"],3,"می‌خوانند نشان می‌دهد چه کاری انجام می‌شود."],["کدام گروه کلمات فعل ندارد؟",["باران بارید","کودک خندید","هوای پاک و صاف","ما رفتیم"],2,"«هوای پاک و صاف» فقط گروه اسمی است و فعل ندارد."]],
+[["کدام فعل گذشته است؟",["می‌نویسد","نوشت","خواهد نوشت","بنویس"],1,"نوشت، کاری را در گذشته نشان می‌دهد."],["در جمله «ما دیروز به کوه رفتیم» فعل کدام است و چه زمانی دارد؟",["دیروز، گذشته","کوه، حال","رفتیم، گذشته","ما، آینده"],2,"رفتیم فعل است و گذشته را نشان می‌دهد."]],
+[["در جمله «هر صبح می‌دوم» زمان فعل چیست؟",["گذشته","حال","آینده","امر"],1,"می‌دوم برای کار همیشگی و زمان حال است."],["کدام فعل حال است؟",["دویدم","خواهم دوید","می‌دوند","دویده بودند"],2,"می‌دوند، فعل حال است."]],
+[["کدام جمله فعل آینده دارد؟",["او رفت","او می‌رود","او خواهد رفت","او رفته است"],2,"خواهد رفت از «خواهد» و بن ماضی ساخته شده است."],["فعل «خواهی دید» برای کدام شخص و زمان است؟",["دوم شخص مفرد، آینده","اول شخص مفرد، حال","سوم شخص جمع، گذشته","دوم شخص جمع، آینده"],0,"خواهی دید یعنی تو خواهی دید: دوم شخص مفرد و آینده."]],
+[["فعل «می‌روند» برای کدام شخص است؟",["اول شخص جمع","دوم شخص جمع","سوم شخص جمع","سوم شخص مفرد"],2,"می‌روند یعنی آن‌ها می‌روند."],["جای خالی را پر کن: تو درس ...",["می‌خوانم","می‌خوانی","می‌خوانند","می‌خوانیم"],1,"با «تو» فعل دوم شخص مفرد، یعنی می‌خوانی، می‌آید."]],
+[["بن مضارع «نوشتن» چیست؟",["نوشت","نویس","نوشته","نوش"],1,"بن مضارع نوشتن، نویس است."],["مصدر کدام بن ماضی «دید» است؟",["دیدار","دیدن","بین","دیده"],1,"با افزودن ن به بن ماضی «دید»، مصدر دیدن ساخته می‌شود."]],
+[["در جمله «ما دیروز بازی کردیم» زمان و شخص چیست؟",["گذشته، اول شخص جمع","حال، اول شخص جمع","گذشته، سوم شخص مفرد","آینده، دوم شخص"],0,"کردیم: گذشته و اول شخص جمع."],["کدام گزینه بن ماضی «خواندن» است؟",["خوان","خواند","می‌خواند","خواهد"],1,"با حذف ن از خواندن، خواند به دست می‌آید."]]
+];
+extra.forEach((e,i)=>stages[i].questions.push(...e));
+const Q=stages[0].questions.length,N=stages.length*Q;
+let stage=0,qi=0,score=0,coins=0,correct=0,name="",locked=false;
+let results=stages.map(()=>({right:0,total:0}));
+
+const P={
+trophy:`<path d="M15 7h18v11a9 9 0 0 1-18 0z" fill="#ffd54acc"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7M24 27v8M17 42h14M19 35h10"/>`,
+mountain:`<path d="M3 41 18 14l9 15 5-8 13 20z" fill="#ffffff40"/><path d="m13 23 5-9 4 7-4-2z" fill="#fff"/>`,
+hills:`<path d="M2 41 14 20l8 12 8-14 16 23z" fill="#9be7c866"/><path d="m14 20 4 6M30 18l-3 5"/>`,
+snow:`<path d="M24 5v38M7.5 14.5l33 19M7.5 33.5l33-19M19 8l5 4 5-4M19 40l5-4 5 4"/>`,
+ski:`<circle cx="29" cy="9" r="4" fill="#ffd54acc"/><path d="m27 15-7 9 8 5-2 9M20 24l-9 3M28 29l8 4M6 41l34-7M36 30l5 12"/>`,
+climb:`<circle cx="22" cy="9" r="4" fill="#ffd54acc"/><path d="M22 14v11l8 6M22 19l9-6M22 25l-7 8-1 8"/><path d="m34 43 8-18v18z" fill="#ffffff44"/>`,
+rocket:`<path d="M24 4c9 6 11 16 8 27H16C13 20 15 10 24 4z" fill="#ffffff55"/><circle cx="24" cy="18" r="3.5" fill="#6fd0ff"/><path d="m16 27-7 8 9-1M32 27l7 8-9-1" fill="#ff7a59aa"/><path d="m21 35 3 9 3-9" stroke="#ffd54a"/>`,
+castle:`<path d="M7 43V21h6v-6h4v6h4v-9h6v9h4v-6h4v6h6v22z" fill="#ffffff40"/><path d="M20 43v-8a4 4 0 0 1 8 0v8"/>`,
+ball:`<circle cx="24" cy="24" r="18" fill="#ffffff55"/><path d="m24 15 8 6-3 9H19l-3-9z" fill="#fff"/><path d="M24 15V6M32 21l9-3M29 30l5 8M19 30l-5 8M16 21l-9-3"/>`,
+flag:`<path d="M11 5v38"/><path d="M11 8h25l-5 8 5 8H11z" fill="#ff5d73aa"/>`,
+gem:`<path d="M12 8h24l8 11-20 23L4 19z" fill="#6fe3ff66"/><path d="M4 19h40M17 8l-5 11 12 23 12-23-5-11"/>`,
+key:`<circle cx="15" cy="24" r="8" fill="#ffd54acc"/><path d="M23 24h20M36 24v7M42 24v5"/>`,
+star:`<path d="m24 5 5.500 12.500 13.500 1.200-10.200 9 3.200 13.300L24 34l-12 7 3.200-13.300L5 18.700l13.500-1.200z" fill="#ffd54acc"/>`,
+coin:`<circle cx="24" cy="24" r="18" fill="#ffd54acc"/><circle cx="24" cy="24" r="12"/><path d="M24 17v14M19 21h10"/>`,
+medal:`<path d="m15 4 7 15M33 4l-7 15"/><circle cx="24" cy="30" r="12" style="fill:var(--mc,#ffd54a)"/><path d="m24 24 2 4 4.500.6-3.300 3 .9 4.400-4.100-2.300-4.100 2.300.9-4.400-3.300-3 4.500-.6z" fill="#fff"/>`,
+cloud:`<path d="M13 36a8 8 0 0 1-1-16 11 11 0 0 1 21-2 8.500 8.500 0 0 1 2 18z" fill="#ffffff88"/>`,
+book:`<path d="M5 10c7-2 13-1 19 3 6-4 12-5 19-3v28c-7-2-13-1-19 3-6-4-12-5-19-3z" fill="#ffffff40"/><path d="M24 13v28"/>`,
+check:`<path d="m10 25 9 9 19-19" stroke-width="4"/>`,
+arrow:`<path d="M40 24H9m11-11L9 24l11 11"/>`,
+restart:`<path d="M38 24a14 14 0 1 1-4.100-9.900M38 8v8h-8"/>`,
+print:`<path d="M14 18V6h20v12M14 34H8V18h32v16h-6"/><rect x="14" y="28" width="20" height="14" fill="#ffffff55"/>`,
+spark:`<path d="M24 4c1 10 4 13 14 14-10 1-13 4-14 14-1-10-4-13-14-14 10-1 13-4 14-14z" fill="#ffd54acc"/><path d="M38 32c.500 4 1.500 5 5 5.500-3.500.500-4.500 1.500-5 5.500-.500-4-1.500-5-5-5.500 3.500-.500 4.500-1.500 5-5.500z" fill="#ffd54acc"/>`,
+heart:`<path d="M24 41S6 30 6 17a9 9 0 0 1 18-2 9 9 0 0 1 18 2c0 13-18 24-18 24z" fill="#ff7a8aaa"/>`,
+bolt:`<path d="M27 4 10 27h12l-2 17 18-24H26z" fill="#ffd54acc"/>`,
+crown:`<path d="m6 36-2-22 12 10 8-14 8 14 12-10-2 22z" fill="#ffd54acc"/><path d="M6 42h36"/>`,
+sprout:`<path d="M24 42V24M24 28c0-9-7-13-16-12 0 9 6 14 16 12zM24 24c0-8 6-12 16-11 0 8-6 13-16 11z" fill="#7dffbd77"/>`
+};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||""}</svg>`;
+const el=id=>document.getElementById(id);
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function bump(id,v){const e=el(id);if(e.dataset.v!==String(v)){e.dataset.v=v;e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump")}}
+function confetti(x,y,n){const c=["#ffd54a","#ff7a8a","#6fe3ff","#7dffbd","#fff","#ff9f43","#b79cff"];for(let i=0;i<n;i++){const d=document.createElement("i");d.className="cf";d.style.cssText=`left:${x}px;top:${y}px;--c:${c[i%c.length]};--dx:${Math.random()*500-250}px;--up:${-120-Math.random()*220}px;--dy:${100+Math.random()*320}px;--r:${Math.random()*900-450}deg;animation-delay:${Math.random()*.12}s`;document.body.appendChild(d);d.addEventListener("animationend",()=>d.remove())}}
+function celebrate(n){for(let k=0;k<n;k++)setTimeout(()=>confetti(innerWidth*(.2+Math.random()*.6),innerHeight*.3,55),k*450)}
+function heroBurst(){const r=el("hero").getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,22);setTimeout(()=>el("hero").style.animation="",1100)}
+function shakeScene(){const e=el("scene");e.classList.remove("shake");void e.offsetWidth;e.classList.add("shake")}
+function fx(kind){const sc=el("scene");sc.querySelectorAll(".fx").forEach(n=>n.remove());const snow=kind==="snow"||kind==="cave";for(let i=0;i<(snow?26:14);i++){const d=document.createElement("i");d.className="fx "+(snow?"flake":"mote");d.style.cssText=`left:${Math.random()*100}%;--s:${4+Math.random()*7}px;--d:${5+Math.random()*7}s;--x:${Math.random()*60-30}px;animation-delay:${-Math.random()*10}s`;sc.appendChild(d)}}
+function show(id){["welcome","lesson","quiz","stageEnd","finish"].forEach(x=>el(x).classList.add("hidden"));const e=el(id);e.classList.remove("hidden","enter");void e.offsetWidth;e.classList.add("enter");scrollTo({top:0,behavior:"smooth"})}
+function makeMap(){el("map").innerHTML=stages.map((s,i)=>`<div class="dot ${i<stage?"done":i===stage?"active":""}">${i<stage?ic("check"):fa(i+1)} ${ic(s.icon)}</div>`).join("")}
+function begin(){name=el("studentName").value.trim();if(!name){el("nameErr").innerText="لطفاً نام قهرمان را بنویس!";el("studentName").focus();return}stage=0;qi=0;score=0;coins=0;correct=0;results=stages.map(()=>({right:0,total:0}));updateStats();showLesson()}
+function updateStats(){bump("score",score);bump("coins",coins);el("score").innerText=fa(score);el("coins").innerText=fa(coins);el("stageNo").innerText=fa(stage+1);el("bar").style.width=((stage*Q+qi)/N*100)+"%";makeMap()}
+function showLesson(){const s=stages[stage];el("scene").className="scene "+s.scene;el("mountain").innerHTML=s.land.split(" ").map(n=>ic(n)).join("");el("hero").innerHTML=ic(s.icon);el("actionText").innerText=s.name;el("lessonTitle").innerText=s.title;el("lessonText").innerText=s.lesson;el("lessonRule").innerHTML=s.rule;el("lessonExample").innerHTML=s.example;el("lessonBadge").innerHTML=ic("book")+" آموزش ایستگاه "+fa(stage+1);fx(s.scene);updateStats();show("lesson")}
+function startStage(){qi=0;showQuestion()}
+function showQuestion(){locked=false;const s=stages[stage],q=s.questions[qi];el("mission").innerText=s.name+" | مأموریت "+fa(qi+1)+" از "+fa(Q);el("question").innerText=q[0];el("feedback").innerText="";el("next").classList.add("hidden");el("options").innerHTML="";q[1].forEach((a,i)=>{const b=document.createElement("button");b.className="option";b.innerHTML='<span class="num">'+fa(i+1)+'</span><span>'+a+'</span>';b.style.animationDelay=(i*.08)+"s";b.onclick=()=>answer(i,b);el("options").appendChild(b)});updateStats();show("quiz")}
+function answer(choice,button){if(locked)return;locked=true;const q=stages[stage].questions[qi];[...document.querySelectorAll(".option")].forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add("correct")});results[stage].total++;if(choice===q[2]){score+=10;coins+=5;correct++;results[stage].right++;el("feedback").innerHTML=ic("spark")+" آفرین! پاسخ درست است. "+q[3];el("hero").style.animation="none";void el("hero").offsetWidth;el("hero").style.animation="hero .3s 3 alternate";heroBurst()}else{button.classList.add("wrong");shakeScene();el("feedback").innerHTML=ic("heart")+" نگران نباش! پاسخ درست: "+q[1][q[2]]+". "+q[3]}updateStats();el("next").classList.remove("hidden");el("next").innerHTML=qi===Q-1?"پایان ایستگاه "+ic("flag"):"سؤال بعدی "+ic("arrow")}
+function advance(){qi++;if(qi<Q)showQuestion();else endStage()}
+function endStage(){show("stageEnd");const r=results[stage];if(r.right===Q)celebrate(1);el("stageEmoji").innerHTML=r.right===Q?ic("trophy"):r.right>=Q/2?ic("medal","silver"):ic("bolt");el("stageEndTitle").innerText=stages[stage].name+" تمام شد!";el("stageEndText").innerText="از "+fa(Q)+" سؤال، "+fa(r.right)+" پاسخ درست دادی. "+(r.right===Q?"بی‌نظیر!":"با مرور درس و تلاش بیشتر می‌توانی بهتر شوی.");el("bar").style.width=((stage+1)*Q/N*100)+"%"}
+function nextStage(){stage++;if(stage>=stages.length)finish();else showLesson()}
+function finish(){show("finish");celebrate(4);const mx=N*10,p=score/mx;el("winner").innerText="قهرمان عزیز، "+name+"!";el("totalScore").innerHTML=ic("star")+" امتیاز: "+fa(score)+" از "+fa(mx);el("rank").innerHTML=p>=.875?ic("medal","gold")+" قهرمان طلایی":p>=.69?ic("medal","silver")+" قهرمان نقره‌ای":p>=.47?ic("medal","bronze")+" قهرمان برنزی":ic("sprout")+" قهرمان پرتلاش";el("bar").style.width="100%";el("report").innerHTML="<h3>"+ic("book")+" گزارش عملکرد تو</h3>"+stages.map((s,i)=>{let r=results[i];return `<div class="reportRow"><b>${s.name}</b><br>پاسخ درست: ${fa(r.right)} از ${fa(Q)} <span class="${r.right>=Q*.75?"good":"bad"}">(${fa(Math.round(r.right/Q*100))}٪)</span></div>`}).join("")+`<div class="reportRow"><b>تعداد کل پاسخ درست:</b> ${fa(correct)} از ${fa(N)}</div><div class="reportRow"><b>تعداد سکه:</b> ${fa(coins)}</div>`}
+function restart(){el("studentName").value="";show("welcome");stage=0;qi=0;score=0;coins=0;correct=0;updateStats()}
+document.querySelectorAll("[data-ic]").forEach(e=>{e.outerHTML=ic(e.dataset.ic,e.dataset.c||"")});
+(function(){const a=document.createElement("div");a.className="aurora";a.innerHTML="<b></b><b></b><b></b>";for(let i=0;i<16;i++){const b=document.createElement("i"),z=8+Math.random()*26;b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${14+Math.random()*16}s;--x:${Math.random()*80-40}px;animation-delay:${-Math.random()*20}s`;a.appendChild(b)}document.body.prepend(a)})();
+document.addEventListener("pointerdown",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement("span");s.className="ripple";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650)});
+fx("sky");
+</script>
+</body>
+</html>
